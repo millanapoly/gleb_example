@@ -5,7 +5,7 @@
 services:
   mongo: # Переименовано с mongodb для краткости
     image: mongo:7
-    container_name: ${BOT_NAME}_mongo # Параметризованное имя контейнера
+    container_name: mongo # Параметризованное имя контейнера
     volumes:
       - mongo_data:/data/db # Ссылка на статично определенный том ниже
     networks:
@@ -15,7 +15,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: ${BOT_NAME}_redis # Параметризованное имя контейнера
+    container_name: redis # Параметризованное имя контейнера
     networks:
       - default # Ссылка на статично определенную сеть ниже
     restart: unless-stopped
